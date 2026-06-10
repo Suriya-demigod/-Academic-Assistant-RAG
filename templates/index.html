@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Engineering Study Assistant – AI-powered local RAG educational platform for students">
+    <title>Engineering Study Assistant</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ───── Ambient background blobs ───── -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <!-- ───── Header ───── -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-icon">📚</span>
+                <div>
+                    <h1>Engineering Study Assistant</h1>
+                    <p class="tagline">Local RAG-Powered Study Platform</p>
+                </div>
+            </div>
+            <div class="header-badge">
+                <span class="badge-dot"></span>
+                100% Offline
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ───── Subject Input ───── -->
+        <section class="card subject-card" id="subject-section">
+            <div class="card-header">
+                <span class="card-icon">🎓</span>
+                <h2>Subject / Course</h2>
+            </div>
+            <div class="card-body">
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="subject-input"
+                        placeholder="e.g. Data Structures, Thermodynamics, Machine Learning…"
+                        autocomplete="off"
+                    >
+                    <div class="input-hint">Enter your subject name to organise your study materials</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ───── File Upload ───── -->
+        <section class="card upload-card" id="upload-section">
+            <div class="card-header">
+                <span class="card-icon">📄</span>
+                <h2>Upload Study Materials</h2>
+            </div>
+            <div class="card-body">
+                <div class="dropzone" id="dropzone">
+                    <div class="dropzone-content">
+                        <div class="dropzone-icon">⬆️</div>
+                        <p class="dropzone-text">Drag & drop files here or <span class="browse-link">browse</span></p>
+                        <p class="dropzone-hint">Supports PDF, DOCX, PPTX, TXT, JPG, PNG — up to 50 MB</p>
+                    </div>
+                    <input type="file" id="file-input" multiple accept=".pdf,.docx,.pptx,.txt,.jpg,.jpeg,.png" hidden>
+                </div>
+
+                <!-- File list -->
+                <div class="file-list" id="file-list"></div>
+
+                <!-- Upload button -->
+                <button class="btn btn-primary" id="upload-btn" disabled>
+                    <span class="btn-icon">🚀</span>
+                    Upload & Process
+                </button>
+
+                <!-- Upload progress -->
+                <div class="progress-container hidden" id="upload-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <p class="progress-text" id="progress-text">Processing documents…</p>
+                </div>
+
+                <!-- Upload results -->
+                <div class="upload-results hidden" id="upload-results"></div>
+            </div>
+        </section>
+
+        <!-- ───── Question Input ───── -->
+        <section class="card question-card" id="question-section">
+            <div class="card-header">
+                <span class="card-icon">❓</span>
+                <h2>Ask a Question</h2>
+            </div>
+            <div class="card-body">
+                <div class="question-input-group">
+                    <textarea
+                        id="question-input"
+                        placeholder="Type your question about the uploaded study materials…"
+                        rows="3"
+                    ></textarea>
+                    <button class="btn btn-accent" id="ask-btn">
+                        <span class="btn-icon">🔍</span>
+                        Get Answer
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ───── Answer Display ───── -->
+        <section class="card answer-card hidden" id="answer-section">
+            <div class="card-header">
+                <span class="card-icon">💡</span>
+                <h2>Answer</h2>
+            </div>
+            <div class="card-body">
+                <!-- Loading state -->
+                <div class="loading hidden" id="loading">
+                    <div class="spinner"></div>
+                    <p>Analysing your study materials…</p>
+                </div>
+
+                <!-- Answer content -->
+                <div id="answer-content">
+                    <div class="answer-text" id="answer-text"></div>
+
+                    <!-- Extracted images -->
+                    <div class="answer-images hidden" id="answer-images">
+                        <h3>📊 Related Diagrams / Images</h3>
+                        <div class="image-grid" id="image-grid"></div>
+                    </div>
+
+                    <!-- Sources -->
+                    <div class="answer-sources hidden" id="answer-sources">
+                        <h3>📎 Source Documents</h3>
+                        <ul id="source-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ───── Footer ───── -->
+    <footer class="app-footer">
+        <p>Engineering Study Assistant · Powered by Ollama + Gemma 3 · Runs 100% locally</p>
+    </footer>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

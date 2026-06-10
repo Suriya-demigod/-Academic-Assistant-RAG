@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results – Engineering Study Assistant</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-icon">📚</span>
+                <div>
+                    <h1>Engineering Study Assistant</h1>
+                    <p class="tagline">Query Results</p>
+                </div>
+            </div>
+            <a href="/" class="header-badge" style="text-decoration:none;">← Back to Home</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card answer-card">
+            <div class="card-header">
+                <span class="card-icon">💡</span>
+                <h2>Answer</h2>
+            </div>
+            <div class="card-body">
+                <div class="answer-text" id="answer-text">
+                    {{ answer | safe }}
+                </div>
+
+                {% if images %}
+                <div class="answer-images">
+                    <h3>📊 Related Diagrams / Images</h3>
+                    <div class="image-grid">
+                        {% for img in images %}
+                        <img src="{{ img }}" alt="Extracted diagram" loading="lazy">
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if sources %}
+                <div class="answer-sources">
+                    <h3>📎 Source Documents</h3>
+                    <ul>
+                        {% for src in sources %}
+                        <li>📎 {{ src }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Engineering Study Assistant · Powered by Ollama + Gemma 3 · Runs 100% locally</p>
+    </footer>
+</body>
+
+</html>
